@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # windows-2025 ships Visual Studio 2026 (platform toolset v145).
+    runs-on: windows-2025
+    permissions:
+      contents: write # needed to publish releases on tag pushes
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: microsoft/setup-msbuild@v3
+
+      - name: Build (Release x64)
+        run: msbuild DisplaySwitcher.slnx /p:Configuration=Release /p:Platform=x64 /m /nologo /v:m
+
+      - name: Run unit tests
+        run: x64\Release\DisplaySwitcher.Tests.exe
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { $env:GITHUB_SHA.Substring(0, 7) }
+          $name = "DisplaySwitcher-$version-win-x64"
+          $dir = "dist\$name"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item x64\Release\DisplaySwitcher.exe, README.md, config.example.yaml $dir
+          Copy-Item third_party\rapidyaml\LICENSE.txt "$dir\THIRD_PARTY_LICENSE_rapidyaml.txt"
+          Compress-Archive -Path "$dir\*" -DestinationPath "dist\$name.zip"
+          "PACKAGE_NAME=$name" >> $env:GITHUB_ENV
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.PACKAGE_NAME }}
+          path: dist/${{ env.PACKAGE_NAME }}/
+
+      - name: Publish GitHub release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME "dist\$env:PACKAGE_NAME.zip" --title $env:GITHUB_REF_NAME --generate-notes --repo $env:GITHUB_REPOSITORY

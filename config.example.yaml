@@ -1,0 +1,70 @@
+# DisplaySwitcher example config.
+#
+# Put this file next to DisplaySwitcher.exe as config.yaml, or at
+# %APPDATA%\DisplaySwitcher\config.yaml (created automatically on first run).
+# Run `DisplaySwitcher.exe --list` to see your monitors' names/EDID IDs, and
+# `DisplaySwitcher.exe --capture my-layout` to turn your current setup into YAML.
+
+version: 1
+
+# Aliases for physical monitors. Windows' "1/2/3" numbers aren't stable, so monitors are
+# matched by what they report about themselves. Every field given must match:
+#   name:     EDID friendly name, e.g. "DELL U2720Q"
+#   edid:     manufacturer:product code, e.g. "GSM:5BBF"
+#   path:     exact device path from --list (most specific)
+#   instance: 1, 2, ... to tell identical monitors apart (ordered by the port they're on)
+# Shorthand: `alias: "Friendly Name"` is the same as `alias: { name: "Friendly Name" }`.
+monitors:
+  mon1: { name: "DELL U2720Q" }
+  mon2: { edid: "GSM:5BBF" }
+  mon3: { name: "LG TV SSCR2" }
+
+# A layout is a complete arrangement. Monitors not listed are turned off.
+# Per display (all optional except monitor):
+#   primary: true               - otherwise the first listed display is primary
+#   position: { x: 0, y: 0 }    - absolute desktop position, or relative:
+#   position: { left-of | right-of | above | below: <alias>, align: top|center|bottom|left|right }
+#                                 (default: to the right of the previous display, top-aligned)
+#   mode: { width, height, refresh }  - any subset; omitted values keep the current setting
+#   duplicate-of: <alias>       - mirror another display in this layout (same graphics card only)
+# Shorthand: `- mon2` is the same as `- { monitor: mon2 }`, and `name: [mon1, mon2]`
+# is a layout with those displays side by side.
+layouts:
+  only-2:
+    displays:
+      - mon2
+
+  extend-1-2:
+    displays:
+      - { monitor: mon2, primary: true }
+      - { monitor: mon1, position: { left-of: mon2, align: bottom } }
+
+  extend-1-2-3:
+    displays:
+      - { monitor: mon2, primary: true, mode: { width: 2560, height: 1440, refresh: 165 } }
+      - { monitor: mon1, position: { left-of: mon2 } }
+      - { monitor: mon3, position: { right-of: mon2 } }
+
+  mirror-2-3:
+    displays:
+      - { monitor: mon2, primary: true }
+      - { monitor: mon3, duplicate-of: mon2 }
+
+# Each hotkey cycles through its own list of layouts: pressing it applies the layout after
+# the one that matches the current setup (or the first one if none match). A list with one
+# layout just applies it.
+# Modifiers: ctrl, shift, alt, win. Keys: a-z, 0-9, f1-f24, numpad0-9, home, end, insert,
+# delete, pageup, pagedown, up, down, left, right, space, enter, tab, esc, pause, ...
+hotkeys:
+  - keys: ctrl+shift+f1
+    cycle: [only-2, extend-1-2]
+
+  - keys: ctrl+shift+f2
+    cycle: [extend-1-2-3, mirror-2-3]
+
+  - keys: win+alt+home
+    cycle: [extend-1-2]
+
+settings:
+  notify: true               # show a notification after switching (errors are always shown)
+  # start-with-windows: true # also toggleable from the tray menu

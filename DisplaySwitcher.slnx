@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DisplaySwitcher.vcxproj" />
+  <Project Path="tests/DisplaySwitcher.Tests.vcxproj">
+    <Platform Solution="*|x86" Project="x64" />
+    <Build Solution="*|x86" Project="false" />
+  </Project>
+</Solution>

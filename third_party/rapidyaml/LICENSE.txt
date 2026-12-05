@@ -1,0 +1,46 @@
+Copyright (c) 2018, Joao Paulo Magalhaes <dev
+@jpmag.me>
+
+Permission is hereby granted, fre
+e of charge, to any person obtaining
+a copy o
+f this software and associated documentation 
+files (the "Software"),
+to deal in the Softwa
+re without restriction, including without lim
+itation
+the rights to use, copy, modify, merg
+e, publish, distribute, sublicense,
+and/or se
+ll copies of the Software, and to permit pers
+ons to whom the
+Software is furnished to do s
+o, subject to the following conditions:
+
+The 
+above copyright notice and this permission no
+tice shall be included
+in all copies or subst
+antial portions of the Software.
+
+THE SOFTWAR
+E IS PROVIDED "AS IS", WITHOUT WARRANTY OF AN
+Y KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT
+ LIMITED TO THE WARRANTIES OF MERCHANTABILITY
+,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINF
+RINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR C
+OPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAM
+AGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION
+ OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM
+, OUT OF OR IN CONNECTION WITH THE SOFTWARE O
+R THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+
+
